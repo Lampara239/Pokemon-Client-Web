@@ -1,792 +1,994 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
-<head><script type="application/json" data-od-external-dependencies>["https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css","https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"]</script>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pokemon Web Client</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23ef4444'/><path d='M2 50h96' stroke='%230f172a' stroke-width='6'/><circle cx='50' cy='50' r='16' fill='%23ffffff' stroke='%230f172a' stroke-width='6'/><path d='M50 2a48 48 0 0 1 48 48H2A48 48 0 0 1 50 2z' fill='%23ef4444'/><path d='M50 98a48 48 0 0 1-48-48h96a48 48 0 0 1-48 48z' fill='%23ffffff'/><circle cx='50' cy='50' r='14' fill='%23ffffff'/><circle cx='50' cy='50' r='6' fill='%230f172a'/></svg>">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>Poke web — Cliente Web</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23dc2626' stroke='%230f172a' stroke-width='6'/><path d='M4 50h92' stroke='%230f172a' stroke-width='6'/><path d='M50 96a46 46 0 0 1-46-46h92a46 46 0 0 1-46 46z' fill='%23f8fafc'/><circle cx='50' cy='50' r='15' fill='%23f8fafc' stroke='%230f172a' stroke-width='6'/><circle cx='50' cy='50' r='5' fill='%230f172a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    /* -------------------------------------------------------------
-       VARIABLES Y PALETAS (MODO OSCURO POR DEFECTO)
-       ------------------------------------------------------------- */
+    /* =================================================================
+       1. TOKENS DE DISEÑO (MODO OSCURO NOCTURNO Y MODO CLARO PASTEL)
+       ================================================================= */
     :root {
-      /* Base Noche Profunda */
-      --bg-base: #07090e;
-      --bg-header: rgba(11, 15, 23, 0.85);
-      --bg-card: rgba(15, 20, 31, 0.75);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.22);
-      
-      --text-primary: #e2e8f0;
-      --text-secondary: #94a3b8;
-      --text-dim: #64748b;
-      --input-bg: rgba(15, 20, 30, 0.8);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
 
-      /* Tonos Oscuros Temáticos */
-      --color-red: #881337;
-      --color-green: #064e3b;
-      --color-purple: #4c1d95;
-      --color-blue: #1e3a8a;
+      /* Modo Oscuro: Cielo nocturno profundo y tintes sobrios */
+      --bg-canvas: #080B12;
+      --bg-panel: rgba(14, 19, 31, 0.84);
+      --bg-disc: #101624;
+      --bg-disc-label: #161E31;
+      --bg-disc-hover: #182136;
+      --bg-control: rgba(12, 16, 27, 0.9);
       
-      --badge-mobile-bg: rgba(6, 78, 59, 0.4);
-      --badge-mobile-border: #047857;
-      --badge-mobile-text: #6ee7b7;
+      --border-hairline: rgba(226, 232, 240, 0.11);
+      --border-strong: rgba(226, 232, 240, 0.28);
 
-      --card-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.8);
-      --btn-text: #ffffff;
+      --ink-primary: #F1F5F9;
+      --ink-secondary: #94A3B8;
+      --ink-muted: #64748B;
+
+      --cta-bg: #F1F5F9;
+      --cta-ink: #080B12;
+
+      /* Paleta elemental oscura (sin neón) */
+      --type-fire: #9F1239;
+      --type-grass: #065F46;
+      --type-psychic: #5B21B6;
+      --type-water: #1E40AF;
+      --type-electric: #92400E;
+      --type-dragon: #3730A3;
+
+      --mobile-pill-bg: rgba(6, 95, 70, 0.42);
+      --mobile-pill-border: rgba(52, 211, 153, 0.4);
+      --mobile-pill-ink: #6EE7B7;
+
+      --disc-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.85);
+      --disc-sheen: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, transparent 45%, rgba(255,255,255,0.04) 100%);
+      --focus-ring: #38BDF8;
     }
 
-    /* -------------------------------------------------------------
-       MODO CLARO (PASTEL CANVAS CON FONDO CIAN)
-       ------------------------------------------------------------- */
     [data-theme="light"] {
-      /* Fondo Cian Suave */
-      --bg-base: #e0f2fe;
-      --bg-header: rgba(255, 255, 255, 0.8);
-      --bg-card: rgba(255, 255, 255, 0.85);
-      --border-subtle: rgba(14, 116, 144, 0.15);
-      --border-hover: rgba(14, 116, 144, 0.35);
+      /* Modo Claro: Fondo cian con 4 manchas de pintura pastel */
+      --bg-canvas: #E0F2FE;
+      --bg-panel: rgba(255, 255, 255, 0.74);
+      --bg-disc: rgba(255, 255, 255, 0.9);
+      --bg-disc-label: #F8FAFC;
+      --bg-disc-hover: #FFFFFF;
+      --bg-control: rgba(255, 255, 255, 0.9);
 
-      --text-primary: #1e293b;
-      --text-secondary: #475569;
-      --text-dim: #64748b;
-      --input-bg: rgba(255, 255, 255, 0.9);
+      --border-hairline: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.25);
 
-      /* Tonos Pastel */
-      --color-red: #fda4af;       /* Rosa / Rojo pastel */
-      --color-green: #86efac;     /* Verde claro pastel */
-      --color-purple: #d8b4fe;    /* Morado pastel */
-      --color-yellow: #fde047;    /* Amarillo pastel */
-      --color-blue: #7dd3fc;      /* Azul cielo pastel */
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
 
-      --badge-mobile-bg: rgba(134, 239, 172, 0.4);
-      --badge-mobile-border: #4ade80;
-      --badge-mobile-text: #166534;
+      --cta-bg: #0F172A;
+      --cta-ink: #F8FAFC;
 
-      --card-shadow: 0 10px 25px -5px rgba(14, 116, 144, 0.12);
-      --btn-text: #0f172a;
+      /* Paleta elemental pastel */
+      --type-fire: #FDA4AF;      /* Rojo / Rosa pastel */
+      --type-grass: #86EFAC;     /* Verde claro pastel */
+      --type-psychic: #D8B4FE;   /* Morado pastel */
+      --type-water: #7DD3FC;     /* Azul cian pastel */
+      --type-electric: #FDE047;  /* Amarillo pastel */
+      --type-dragon: #C4B5FD;    /* Lavanda pastel */
+
+      --mobile-pill-bg: rgba(134, 239, 172, 0.52);
+      --mobile-pill-border: rgba(22, 163, 74, 0.35);
+      --mobile-pill-ink: #14532D;
+
+      --disc-shadow: 0 16px 32px -10px rgba(14, 116, 144, 0.18);
+      --disc-sheen: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, transparent 50%, rgba(14,116,144,0.05) 100%);
+      --focus-ring: #0284C7;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* =================================================================
+       2. RESET Y LIENZO ATMOSFÉRICO
+       ================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      position: relative;
+      line-height: 1.5;
       overflow-x: hidden;
-      transition: background-color 0.4s ease, color 0.4s ease;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* -------------------------------------------------------------
-       FONDOS DECORATIVOS: NOCHE ESTRELLADA VS MANCHAS PASTEL
-       ------------------------------------------------------------- */
-    
-    /* MODO OSCURO: Estrellas estáticas en cielo nocturno */
-    .bg-canvas {
+    .atmosphere {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Noche estrellada (Modo Oscuro) */
+    .starfield {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background-image:
+        radial-gradient(1px 1px at 45px 60px, #FFFFFF 90%, transparent),
+        radial-gradient(1.5px 1.5px at 160px 210px, #E2E8F0 90%, transparent),
+        radial-gradient(1px 1px at 290px 95px, #94A3B8 90%, transparent),
+        radial-gradient(2px 2px at 430px 340px, #F8FAFC 90%, transparent),
+        radial-gradient(1px 1px at 520px 140px, #CBD5E1 90%, transparent),
+        radial-gradient(1.5px 1.5px at 80px 410px, #FFFFFF 90%, transparent),
+        radial-gradient(1px 1px at 350px 480px, #94A3B8 90%, transparent);
+      background-size: 560px 560px;
+    }
+
+    [data-theme="dark"] .starfield {
+      opacity: 0.9;
+    }
+
+    /* 4 Manchas de pintura pastel sobre fondo cian (Modo Claro) */
+    .pastel-washes {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
       transition: opacity 0.5s ease;
     }
 
-    [data-theme="dark"] .bg-canvas {
-      background-image: 
-        radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
-        radial-gradient(1.5px 1.5px at 100px 150px, #e2e8f0, rgba(0,0,0,0)),
-        radial-gradient(1px 1px at 240px 80px, #94a3b8, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 420px 300px, #ffffff, rgba(0,0,0,0)),
-        radial-gradient(1.5px 1.5px at 650px 120px, #cbd5e1, rgba(0,0,0,0)),
-        radial-gradient(1px 1px at 800px 450px, #ffffff, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 950px 220px, #f8fafc, rgba(0,0,0,0)),
-        radial-gradient(1.5px 1.5px at 1150px 380px, #94a3b8, rgba(0,0,0,0)),
-        radial-gradient(1px 1px at 1300px 90px, #ffffff, rgba(0,0,0,0));
-      background-repeat: repeat;
-      background-size: 550px 550px;
-      opacity: 0.85;
-    }
-
-    /* MODO CLARO: 4 Manchas de pintura pastel sobre fondo cian */
-    [data-theme="light"] .bg-canvas {
-      background: 
-        /* 1. Mancha Amarillo Pastel (Arriba Izquierda) */
-        radial-gradient(circle at 12% 18%, rgba(253, 224, 71, 0.45) 0%, transparent 35%),
-        /* 2. Mancha Morado Pastel (Arriba Derecha) */
-        radial-gradient(circle at 88% 22%, rgba(216, 180, 254, 0.5) 0%, transparent 40%),
-        /* 3. Mancha Rojo / Rosa Pastel (Abajo Izquierda) */
-        radial-gradient(circle at 18% 85%, rgba(253, 164, 175, 0.45) 0%, transparent 38%),
-        /* 4. Mancha Verde Claro Pastel (Abajo Derecha) */
-        radial-gradient(circle at 82% 80%, rgba(134, 239, 172, 0.5) 0%, transparent 40%);
+    [data-theme="light"] .pastel-washes {
       opacity: 1;
     }
 
-    /* -------------------------------------------------------------
-       HEADER Y NAVEGACIÓN
-       ------------------------------------------------------------- */
-    header {
+    .wash-blob {
+      position: absolute;
+      border-radius: 46% 54% 62% 38% / 44% 52% 48% 56%;
+      filter: blur(85px);
+    }
+
+    .wash-yellow {
+      width: 44vw;
+      height: 44vw;
+      max-width: 540px;
+      max-height: 540px;
+      top: -8%;
+      left: -6%;
+      background: rgba(253, 224, 71, 0.52);
+    }
+
+    .wash-purple {
+      width: 46vw;
+      height: 46vw;
+      max-width: 560px;
+      max-height: 560px;
+      top: -4%;
+      right: -8%;
+      background: rgba(216, 180, 254, 0.55);
+    }
+
+    .wash-red {
+      width: 45vw;
+      height: 45vw;
+      max-width: 540px;
+      max-height: 540px;
+      bottom: -10%;
+      left: 4%;
+      background: rgba(253, 164, 175, 0.5);
+    }
+
+    .wash-green {
+      width: 48vw;
+      height: 48vw;
+      max-width: 580px;
+      max-height: 580px;
+      bottom: -12%;
+      right: 2%;
+      background: rgba(134, 239, 172, 0.54);
+    }
+
+    /* =================================================================
+       3. CABECERA Y BARRA DE HERRAMIENTAS
+       ================================================================= */
+    .shell-header {
       position: relative;
       z-index: 10;
-      padding: 36px 24px 28px 24px;
-      text-align: center;
-      background: var(--bg-header);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      transition: background 0.3s ease, border-color 0.3s ease;
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
-    .top-actions-bar {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* Interruptor Sol/Luna */
-    .theme-toggle-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.1rem;
-      transition: all 0.25s ease;
-    }
-
-    .theme-toggle-btn:hover {
-      transform: scale(1.08);
-      border-color: var(--border-hover);
-    }
-
-    .header-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 9999px;
-      background: rgba(148, 163, 184, 0.15);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .brand-title {
-      font-size: 2.3rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 8px;
-    }
-
-    .pokeball-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: linear-gradient(180deg, #dc2626 46%, #ffffff 54%);
-      border: 3px solid #1e293b;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .pokeball-icon::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: #1e293b;
-      transform: translateY(-50%);
-    }
-
-    .pokeball-icon::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 9px;
-      height: 9px;
-      background: #ffffff;
-      border: 3px solid #1e293b;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    header p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      max-width: 620px;
+    .header-inner {
+      max-width: 1220px;
       margin: 0 auto;
-      line-height: 1.5;
+      padding: 28px 24px 24px;
     }
 
-    .controls-wrapper {
-      max-width: 920px;
-      margin: 26px auto 0 auto;
+    .top-bar {
       display: flex;
-      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
       gap: 16px;
     }
 
-    .search-container { position: relative; width: 100%; }
-
-    .search-container input {
-      width: 100%;
-      padding: 13px 20px 13px 46px;
-      background: var(--input-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      color: var(--text-primary);
-      font-size: 0.95rem;
-      outline: none;
-      font-family: inherit;
-      transition: all 0.25s ease;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    .cartridge-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
-    .search-container input:focus {
-      border-color: var(--border-hover);
+    .pokeball-svg {
+      width: 24px;
+      height: 24px;
     }
 
-    .search-container input::placeholder { color: var(--text-dim); }
-
-    .search-container .search-icon {
-      position: absolute;
-      left: 18px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-secondary);
-      pointer-events: none;
+    .brand-text h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
     }
 
-    .filter-pills {
+    .brand-text p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+      max-width: 56ch;
+    }
+
+    .status-controls {
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
-    .filter-btn {
-      padding: 7px 15px;
-      border-radius: 9999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 0.82rem;
-      font-weight: 600;
+    .theme-switch {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-control);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      display: grid;
+      place-items: center;
       cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 1rem;
+      transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .filter-btn:hover {
-      color: var(--text-primary);
-      border-color: var(--border-hover);
-    }
-
-    .filter-btn.active {
-      background: var(--text-primary);
-      color: var(--bg-base);
-      border-color: var(--text-primary);
-    }
-
-    .btn-random-game, .btn-suggest-game {
-      padding: 7px 16px;
-      border-radius: 9999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.2s ease;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-    }
-
-    .btn-random-game:hover, .btn-suggest-game:hover {
-      border-color: var(--border-hover);
+    .theme-switch:hover {
+      border-color: var(--border-strong);
       transform: translateY(-1px);
     }
 
-    /* -------------------------------------------------------------
-       GRID Y TARJETAS TEMÁTICAS
-       ------------------------------------------------------------- */
+    /* Fila de búsqueda y acciones principales */
+    .command-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-field {
+      position: relative;
+      flex: 1 1 300px;
+    }
+
+    .search-field i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .search-field input {
+      width: 100%;
+      height: 42px;
+      padding: 0 38px 0 40px;
+      border-radius: 11px;
+      background: var(--bg-control);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-field input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-field input:focus {
+      border-color: var(--focus-ring);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      border-radius: 6px;
+    }
+
+    .clear-search.visible {
+      display: grid;
+    }
+
+    .clear-search:hover {
+      color: var(--ink-primary);
+    }
+
+    .action-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-action {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 11px;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-control);
+      color: var(--ink-primary);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-action:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-action.primary {
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      border-color: var(--cta-bg);
+    }
+
+    .btn-action.primary:hover {
+      opacity: 0.92;
+    }
+
+    /* Cinta de filtros por categoría */
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover {
+      color: var(--ink-primary);
+      background: var(--bg-control);
+    }
+
+    .chip.active {
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      border-color: var(--cta-bg);
+    }
+
+    .chip[data-filter="mobile"].active {
+      background: var(--mobile-pill-bg);
+      color: var(--mobile-pill-ink);
+      border-color: var(--mobile-pill-border);
+    }
+
+    /* =================================================================
+       4. BIBLIOTECA Y DISEÑO DE DISCOS ÓPTICOS
+       ================================================================= */
     main {
       position: relative;
       z-index: 1;
       flex: 1;
-      max-width: 1240px;
+      max-width: 1220px;
       width: 100%;
       margin: 0 auto;
-      padding: 36px 24px 60px 24px;
+      padding: 36px 24px 68px;
     }
 
-    .games-grid {
+    .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 28px;
+      justify-items: center;
     }
 
-    .game-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 22px;
+    /* Contenedor de disco óptico */
+    .disc-unit {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      position: relative;
+      background: var(--bg-disc);
+      border: 8px solid var(--disc-ring, var(--ink-muted));
+      box-shadow: var(--disc-shadow), inset 0 0 0 1px var(--border-hairline);
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: var(--card-shadow);
-      position: relative;
+      padding: 24px 26px 22px;
+      text-align: center;
       overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, background-color 0.25s ease;
     }
 
-    .game-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-hover);
-    }
-
-    .game-card::before {
+    /* Brillo sutil de superficie de disco */
+    .disc-unit::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--card-accent, #64748b);
+      inset: 0;
+      border-radius: 50%;
+      background: var(--disc-sheen);
+      pointer-events: none;
+      z-index: 1;
     }
 
-    /* Configuración por temas según modo */
-    [data-theme="dark"] .game-card[data-theme="fire"] { --card-accent: var(--color-red); }
-    [data-theme="dark"] .game-card[data-theme="grass"] { --card-accent: var(--color-green); }
-    [data-theme="dark"] .game-card[data-theme="psychic"] { --card-accent: var(--color-purple); }
-    [data-theme="dark"] .game-card[data-theme="water"] { --card-accent: var(--color-blue); }
-    [data-theme="dark"] .game-card[data-theme="electric"] { --card-accent: #854d0e; }
-    [data-theme="dark"] .game-card[data-theme="dragon"] { --card-accent: #3730a3; }
+    /* Aro interior grabado del CD */
+    .disc-unit::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 1px dashed var(--border-hairline);
+      pointer-events: none;
+      z-index: 1;
+    }
 
-    [data-theme="light"] .game-card[data-theme="fire"] { --card-accent: var(--color-red); }
-    [data-theme="light"] .game-card[data-theme="grass"] { --card-accent: var(--color-green); }
-    [data-theme="light"] .game-card[data-theme="psychic"] { --card-accent: var(--color-purple); }
-    [data-theme="light"] .game-card[data-theme="water"] { --card-accent: var(--color-blue); }
-    [data-theme="light"] .game-card[data-theme="electric"] { --card-accent: var(--color-yellow); }
-    [data-theme="light"] .game-card[data-theme="dragon"] { --card-accent: #a5b4fc; }
+    .disc-unit:hover {
+      background: var(--bg-disc-hover);
+      transform: translateY(-5px) scale(1.015);
+    }
 
-    .game-header {
+    /* Codificación de anillo del disco por género */
+    .disc-unit[data-theme="fire"]     { --disc-ring: var(--type-fire); }
+    .disc-unit[data-theme="grass"]    { --disc-ring: var(--type-grass); }
+    .disc-unit[data-theme="psychic"]  { --disc-ring: var(--type-psychic); }
+    .disc-unit[data-theme="water"]    { --disc-ring: var(--type-water); }
+    .disc-unit[data-theme="electric"] { --disc-ring: var(--type-electric); }
+    .disc-unit[data-theme="dragon"]   { --disc-ring: var(--type-dragon); }
+
+    /* Ruleta de selección aleatoria */
+    .disc-unit.roulette-step {
+      border-color: var(--focus-ring);
+      transform: scale(1.03);
+    }
+
+    .disc-unit.roulette-winner {
+      border-color: var(--focus-ring);
+      box-shadow: 0 0 0 3px var(--focus-ring), var(--disc-shadow);
+      transform: scale(1.04);
+    }
+
+    /* Zona superior del disco (Número + Badges) */
+    .disc-top {
+      position: relative;
+      z-index: 2;
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      margin-bottom: 16px;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
     }
 
-    .game-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(148, 163, 184, 0.12);
-      border: 1px solid var(--border-subtle);
+    .disc-track {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .disc-badges {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
-      color: var(--text-primary);
-    }
-
-    .badges-container {
-      display: flex;
-      gap: 6px;
-      align-items: center;
+      gap: 5px;
       flex-wrap: wrap;
-      justify-content: flex-end;
     }
 
-    .game-category-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 9999px;
-      background: rgba(148, 163, 184, 0.12);
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .badge-mobile {
+    .mobile-tag {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       font-size: 0.68rem;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 9999px;
-      background: var(--badge-mobile-bg);
-      border: 1px solid var(--badge-mobile-border);
-      color: var(--badge-mobile-text);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--mobile-pill-bg);
+      border: 1px solid var(--mobile-pill-border);
+      color: var(--mobile-pill-ink);
     }
 
-    .game-info { margin-bottom: 20px; }
-
-    .game-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
-      color: var(--text-primary);
+    .genre-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-control);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-secondary);
     }
 
-    .game-url-bar {
-      display: inline-flex;
+    /* Centro del disco con eje óptico y título */
+    .disc-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0 8px;
       gap: 6px;
-      font-size: 0.75rem;
-      color: var(--text-dim);
-      background: rgba(148, 163, 184, 0.1);
-      padding: 4px 9px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-      max-width: 100%;
     }
 
-    .game-url-text {
+    .spindle-hub {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-canvas);
+      border: 3px solid var(--border-strong);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--ink-secondary);
+      font-size: 0.78rem;
+      transition: transform 0.5s ease;
+    }
+
+    .disc-unit:hover .spindle-hub {
+      transform: rotate(180deg);
+    }
+
+    .game-name {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      line-height: 1.2;
+      max-width: 100%;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .game-domain {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      max-width: 195px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .game-desc {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-
-    .card-actions {
+    /* Botones inferiores compactos dentro de la curva del disco */
+    .disc-actions {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: auto;
-    }
-
-    .btn-launch {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      background: var(--text-primary);
-      color: var(--bg-base);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 700;
-      border-radius: 12px;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-launch:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
-    }
-
-    .btn-copy {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: all 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .btn-copy:hover {
-      color: var(--text-primary);
-      border-color: var(--border-hover);
-    }
-
-    .game-card.highlight-pulse {
-      animation: pulseSelection 1.8s ease-out;
-      border-color: var(--text-primary) !important;
-    }
-
-    @keyframes pulseSelection {
-      0% { transform: scale(0.97); }
-      40% { transform: scale(1.03); }
-      100% { transform: scale(1); }
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-container {
-      background: var(--bg-base);
-      border: 1px solid var(--border-hover);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 460px;
-      padding: 26px;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .modal-header h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .modal-close {
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
       gap: 6px;
     }
 
-    .form-group label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-secondary);
+    .btn-play {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.18s ease, transform 0.15s ease;
     }
 
-    .form-group input, .form-group select {
-      background: var(--input-bg);
-      border: 1px solid var(--border-subtle);
+    .btn-play:hover {
+      opacity: 0.9;
+      transform: scale(1.03);
+    }
+
+    .btn-copy-link {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-control);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.78rem;
+      transition: color 0.18s ease, border-color 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-copy-link:hover {
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    /* Estados vacío y carga */
+    .state-box {
+      grid-column: 1 / -1;
+      width: 100%;
+      text-align: center;
+      padding: 64px 20px;
+      border-radius: 16px;
+      background: var(--bg-disc);
+      border: 1px dashed var(--border-strong);
+      color: var(--ink-secondary);
+    }
+
+    .state-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .state-box p {
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    /* =================================================================
+       5. MODAL Y NOTIFICACIONES
+       ================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 11, 18, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: grid;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .btn-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-control);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field-stack label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field-stack input,
+    .field-stack select {
+      height: 42px;
+      padding: 0 12px;
       border-radius: 10px;
-      padding: 11px 13px;
-      color: var(--text-primary);
+      background: var(--bg-control);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
       font-size: 0.92rem;
       outline: none;
-      font-family: inherit;
     }
 
-    .modal-actions {
+    .field-stack input:focus,
+    .field-stack select:focus {
+      border-color: var(--focus-ring);
+    }
+
+    .modal-foot {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-      margin-top: 22px;
+      margin-top: 20px;
     }
 
-    .btn-cancel {
-      padding: 9px 16px;
-      border-radius: 10px;
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-submit {
-      padding: 9px 20px;
-      border-radius: 10px;
-      background: var(--text-primary);
-      border: none;
-      color: var(--bg-base);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .loading-state, .no-results {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--text-secondary);
-    }
-
-    .toast {
+    .toast-banner {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--bg-card);
-      color: var(--text-primary);
-      padding: 12px 20px;
-      border-radius: 12px;
-      border: 1px solid var(--border-hover);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      bottom: 22px;
+      right: 22px;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      padding: 12px 18px;
+      border-radius: 11px;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      z-index: 100;
-      transform: translateY(100px);
+      gap: 9px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      transform: translateY(120%);
       opacity: 0;
-      transition: all 0.3s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      z-index: 200;
       pointer-events: none;
     }
 
-    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-banner.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
 
     footer {
       position: relative;
       z-index: 10;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-panel);
+      padding: 20px 24px;
       text-align: center;
-      padding: 22px;
-      background: var(--bg-header);
-      border-top: 1px solid var(--border-subtle);
-      color: var(--text-dim);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
 
     @media (max-width: 640px) {
-      .brand-title { font-size: 1.7rem; }
-      .top-actions-bar { position: static; justify-content: center; margin-bottom: 16px; }
-      header { padding: 24px 16px; }
-      main { padding: 24px 16px; }
-      .games-grid { grid-template-columns: 1fr; }
+      .header-inner {
+        padding: 20px 16px;
+      }
+      .top-bar {
+        align-items: center;
+      }
+      .action-group {
+        width: 100%;
+      }
+      .action-group .btn-action {
+        flex: 1;
+        justify-content: center;
+      }
+      main {
+        padding: 24px 16px 48px;
+      }
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+      .disc-unit {
+        max-width: 280px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Fondo estético dinámico -->
-  <div class="bg-canvas"></div>
-
-  <header>
-    <div class="top-actions-bar">
-      <!-- Botón Modo Claro / Oscuro -->
-      <button class="theme-toggle-btn" id="themeToggleBtn" title="Cambiar tema">
-        <i class="fa-solid fa-moon"></i>
-      </button>
+  <!-- Atmósfera visual dual -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="starfield"></div>
+    <div class="pastel-washes">
+      <div class="wash-blob wash-yellow"></div>
+      <div class="wash-blob wash-purple"></div>
+      <div class="wash-blob wash-red"></div>
+      <div class="wash-blob wash-green"></div>
     </div>
+  </div>
 
-    <div class="header-badge">
-      <i class="fa-solid fa-layer-group"></i> Catálogo Curado
-    </div>
-    <h1 class="brand-title">
-      <span class="pokeball-icon"></span>
-      <span>Pokemon Web Client</span>
-    </h1>
-    <p>Acceso directo y fluido a juegos web comunitarios de Pokémon</p>
-    
-    <div class="controls-wrapper">
-      <div class="search-container">
-        <i class="fa-solid fa-magnifying-glass search-icon"></i>
-        <input type="text" id="searchInput" placeholder="Buscar juego por nombre o categoría...">
+  <!-- Cabecera -->
+  <header class="shell-header">
+    <div class="header-inner">
+      <div class="top-bar">
+        <div class="brand-block">
+          <div class="cartridge-emblem" aria-hidden="true">
+            <svg class="pokeball-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9.5"/>
+              <line x1="2.5" y1="12" x2="8.5" y2="12"/>
+              <line x1="15.5" y1="12" x2="21.5" y2="12"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Poke web</h1>
+            <p>Directorio comunitario de juegos web de Pokémon listos para abrir en navegador.</p>
+          </div>
+        </div>
+
+        <div class="status-controls">
+          <button class="theme-switch" id="themeSwitch" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
       </div>
 
-      <div class="filter-pills" id="filterPills">
-        <button class="filter-btn active" data-filter="all">Todos</button>
-        <button class="filter-btn" data-filter="mobile">
-          <i class="fa-solid fa-mobile-screen"></i> Móvil
-        </button>
-        <button class="filter-btn" data-filter="Combate">Combate</button>
-        <button class="filter-btn" data-filter="Defensa">Defensa</button>
-        <button class="filter-btn" data-filter="Estrategia">Estrategia</button>
-        <button class="filter-btn" data-filter="Puzzle">Puzzle</button>
-        <button class="filter-btn" data-filter="Deportes">Deportes</button>
-        <button class="filter-btn" data-filter="Supervivencia">Supervivencia</button>
-        <button class="filter-btn" data-filter="Roguelike">Roguelike</button>
-        
-        <button class="btn-random-game" id="btnRandomGame" title="Elegir y lanzar un juego al azar">
-          <i class="fa-solid fa-dice"></i> Aleatorio
-        </button>
+      <div class="command-row">
+        <div class="search-field">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Buscar juego por nombre o género..." autocomplete="off">
+          <button class="clear-search" id="clearSearch" aria-label="Limpiar búsqueda" title="Limpiar">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
 
-        <button class="btn-suggest-game" id="btnOpenModal">
-          <i class="fa-solid fa-plus"></i> Proponer
-        </button>
+        <div class="action-group">
+          <button class="btn-action" id="btnRandom" title="Seleccionar un juego al azar">
+            <i class="fa-solid fa-dice"></i>
+            <span>Aleatorio</span>
+          </button>
+          <button class="btn-action primary" id="btnOpenModal">
+            <i class="fa-solid fa-plus"></i>
+            <span>Proponer juego</span>
+          </button>
+        </div>
       </div>
+
+      <nav class="filter-strip" id="filterStrip" aria-label="Filtrar por categoría">
+        <button class="chip active" data-filter="all">Todos</button>
+        <button class="chip" data-filter="mobile">
+          <i class="fa-solid fa-mobile-screen"></i> Optimizado móvil
+        </button>
+        <button class="chip" data-filter="Combate">Combate</button>
+        <button class="chip" data-filter="Defensa">Defensa</button>
+        <button class="chip" data-filter="Estrategia">Estrategia</button>
+        <button class="chip" data-filter="Puzzle">Puzzle</button>
+        <button class="chip" data-filter="Deportes">Deportes</button>
+        <button class="chip" data-filter="Supervivencia">Supervivencia</button>
+        <button class="chip" data-filter="Roguelike">Roguelike</button>
+      </nav>
     </div>
   </header>
 
+  <!-- Catálogo de discos -->
   <main>
-    <div class="games-grid" id="gamesGrid">
-      <div class="loading-state" id="loadingState">
-        <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.8rem; margin-bottom: 12px;"></i>
-        <p>Cargando biblioteca de juegos...</p>
-      </div>
-
-      <div class="no-results" id="noResults" style="display: none;">
-        <i class="fa-solid fa-ghost" style="font-size: 2.5rem; margin-bottom: 12px;"></i>
-        <h3>No se encontraron juegos</h3>
-        <p>Prueba con otro término de búsqueda o filtro.</p>
+    <div class="catalog-grid" id="catalogGrid">
+      <div class="state-box" id="loadingBox">
+        <i class="fa-solid fa-compact-disc fa-spin" style="font-size: 1.8rem; margin-bottom: 10px;"></i>
+        <h3>Cargando colección de discos</h3>
+        <p>Obteniendo lista actualizada desde la base de datos...</p>
       </div>
     </div>
   </main>
 
   <footer>
-    <p>Pokemon Web Client &bull; Plataforma comunitaria</p>
+    Poke web &bull; Catálogo web abierto y sincronizado en tiempo real
   </footer>
 
-  <!-- Modal para proponer / agregar juego -->
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal-container">
-      <div class="modal-header">
-        <h3>Añadir Nuevo Juego</h3>
-        <button class="modal-close" id="btnCloseModal"><i class="fa-solid fa-xmark"></i></button>
+  <!-- Modal de registro -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modalTitle">Proponer nuevo juego</h2>
+        <button class="btn-close" id="btnCloseModal" aria-label="Cerrar ventana">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
-      <form id="formAddGame">
-        <div class="form-group">
-          <label for="gameName">Nombre del Juego</label>
-          <input type="text" id="gameName" placeholder="Ej: PokeRogue" required>
+      <form id="addGameForm">
+        <div class="field-stack">
+          <label for="inputName">Nombre del juego</label>
+          <input type="text" id="inputName" placeholder="Ej: PokeRogue" required>
         </div>
-        <div class="form-group">
-          <label for="gameUrl">URL del Juego (HTTPS)</label>
-          <input type="url" id="gameUrl" placeholder="https://..." required>
+        <div class="field-stack">
+          <label for="inputUrl">Enlace directo (HTTPS)</label>
+          <input type="url" id="inputUrl" placeholder="https://pokerogue.net" required>
         </div>
-        <div class="form-group">
-          <label for="gameCategory">Categoría</label>
-          <select id="gameCategory">
+        <div class="field-stack">
+          <label for="inputCategory">Género</label>
+          <select id="inputCategory">
             <option value="Combate">Combate</option>
             <option value="Defensa">Defensa</option>
             <option value="Estrategia">Estrategia</option>
@@ -796,255 +998,262 @@
             <option value="Roguelike">Roguelike</option>
           </select>
         </div>
-        <div class="modal-actions">
-          <button type="button" class="btn-cancel" id="btnCancelModal">Cancelar</button>
-          <button type="submit" class="btn-submit" id="btnSubmitGame">Publicar</button>
+        <div class="modal-foot">
+          <button type="button" class="btn-action" id="btnCancelModal">Cancelar</button>
+          <button type="submit" class="btn-action primary" id="btnSubmitGame">Publicar</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div class="toast" id="toast">
-    <i class="fa-solid fa-check-circle"></i>
-    <span id="toastMsg">¡Enlace copiado al portapapeles!</span>
+  <!-- Aviso flotante -->
+  <div class="toast-banner" id="toastBanner" role="status">
+    <i class="fa-solid fa-check"></i>
+    <span id="toastText">Enlace copiado</span>
   </div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw45co-UzeQ9ziGagge7g5GlIOG8gi1KecClLKdoy-jAaIZNNiomj4N1wUDm2OfUEVFnQ/exec";
 
-    // -------------------------------------------------------------
-    // GESTIÓN DE TEMA: MODO CLARO Y OSCURO
-    // -------------------------------------------------------------
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    const htmlElement = document.documentElement;
-
-    function applyTheme(theme) {
-      htmlElement.setAttribute('data-theme', theme);
-      localStorage.setItem('pokemon_client_theme', theme);
-      themeToggleBtn.innerHTML = theme === 'dark' 
-        ? '<i class="fa-solid fa-moon"></i>' 
-        : '<i class="fa-solid fa-sun" style="color: #ca8a04;"></i>';
-    }
-
-    const savedTheme = localStorage.getItem('pokemon_client_theme') || 'dark';
-    applyTheme(savedTheme);
-
-    themeToggleBtn.addEventListener('click', () => {
-      const current = htmlElement.getAttribute('data-theme');
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-    });
-
-    // -------------------------------------------------------------
-    // FILTROS, BÚSQUEDA Y ELEMENTOS DOM
-    // -------------------------------------------------------------
+    // Referencias DOM
+    const htmlEl = document.documentElement;
+    const themeSwitch = document.getElementById('themeSwitch');
     const searchInput = document.getElementById('searchInput');
-    const gamesGrid = document.getElementById('gamesGrid');
-    const loadingState = document.getElementById('loadingState');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const noResults = document.getElementById('noResults');
-    const toast = document.getElementById('toast');
-    const toastMsg = document.getElementById('toastMsg');
-
-    const btnRandomGame = document.getElementById('btnRandomGame');
+    const clearSearch = document.getElementById('clearSearch');
+    const filterStrip = document.getElementById('filterStrip');
+    const catalogGrid = document.getElementById('catalogGrid');
+    const btnRandom = document.getElementById('btnRandom');
+    const modalOverlay = document.getElementById('modalOverlay');
     const btnOpenModal = document.getElementById('btnOpenModal');
     const btnCloseModal = document.getElementById('btnCloseModal');
     const btnCancelModal = document.getElementById('btnCancelModal');
-    const modalBackdrop = document.getElementById('modalBackdrop');
-    const formAddGame = document.getElementById('formAddGame');
+    const addGameForm = document.getElementById('addGameForm');
     const btnSubmitGame = document.getElementById('btnSubmitGame');
+    const toastBanner = document.getElementById('toastBanner');
+    const toastText = document.getElementById('toastText');
 
-    let activeCategory = 'all';
+    let allGames = [];
+    let currentFilter = 'all';
+    let isSpinning = false;
 
-    const categoryThemeMap = {
-      'Combate': { theme: 'fire', icon: 'fa-bolt' },
-      'Defensa': { theme: 'grass', icon: 'fa-shield-halved' },
-      'Estrategia': { theme: 'psychic', icon: 'fa-chess' },
-      'Puzzle': { theme: 'water', icon: 'fa-table-cells' },
-      'Deportes': { theme: 'electric', icon: 'fa-basketball' },
-      'Supervivencia': { theme: 'fire', icon: 'fa-users-viewfinder' },
-      'Roguelike': { theme: 'dragon', icon: 'fa-skull' }
+    const genreConfig = {
+      'Combate':       { theme: 'fire',     icon: 'fa-bolt' },
+      'Defensa':       { theme: 'grass',    icon: 'fa-shield-halved' },
+      'Estrategia':    { theme: 'psychic',  icon: 'fa-chess' },
+      'Puzzle':        { theme: 'water',    icon: 'fa-table-cells' },
+      'Deportes':      { theme: 'electric', icon: 'fa-basketball' },
+      'Supervivencia': { theme: 'fire',     icon: 'fa-users-viewfinder' },
+      'Roguelike':     { theme: 'dragon',   icon: 'fa-skull' }
     };
 
-    function filterGames() {
-      const term = searchInput.value.toLowerCase().trim();
-      const allCards = Array.from(gamesGrid.getElementsByClassName('game-card'));
-      let visibleCount = 0;
-
-      allCards.forEach(card => {
-        const name = card.getAttribute('data-name') || '';
-        const category = card.getAttribute('data-category') || '';
-        const isMobile = card.getAttribute('data-mobile') === 'si';
-        const title = (card.querySelector('.game-title')?.textContent || '').toLowerCase();
-
-        const matchesSearch = name.includes(term) || title.includes(term);
-        
-        let matchesCategory = false;
-        if (activeCategory === 'all') {
-          matchesCategory = true;
-        } else if (activeCategory === 'mobile') {
-          matchesCategory = isMobile;
-        } else {
-          matchesCategory = (category === activeCategory);
-        }
-
-        if (matchesSearch && matchesCategory) {
-          card.style.display = 'flex';
-          visibleCount++;
-        } else {
-          card.style.display = 'none';
-        }
-      });
-
-      noResults.style.display = (visibleCount === 0) ? 'block' : 'none';
+    // ---------------------------------------------------------------
+    // 1. GESTIÓN DE TEMA (OSCURO NOCTURNO / CLARO PASTEL CIAN)
+    // ---------------------------------------------------------------
+    function setTheme(mode) {
+      htmlEl.setAttribute('data-theme', mode);
+      localStorage.setItem('poke_web_theme', mode);
+      themeSwitch.innerHTML = mode === 'dark'
+        ? '<i class="fa-solid fa-moon"></i>'
+        : '<i class="fa-solid fa-sun" style="color: #B45309;"></i>';
     }
 
-    searchInput.addEventListener('input', filterGames);
+    setTheme(localStorage.getItem('poke_web_theme') || 'dark');
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCategory = btn.getAttribute('data-filter');
-        filterGames();
-      });
+    themeSwitch.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next);
     });
 
-    function attachCopyEvents() {
-      document.querySelectorAll('.btn-copy').forEach(btn => {
-        btn.onclick = (e) => {
-          e.stopPropagation();
-          const url = btn.getAttribute('data-url');
-          if (url) {
-            navigator.clipboard.writeText(url).then(() => {
-              showToast('¡Enlace copiado al portapapeles!');
-            }).catch(() => {
-              showToast('Enlace: ' + url);
-            });
-          }
-        };
-      });
-    }
-
-    let toastTimeout;
-    function showToast(message) {
-      toastMsg.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 2500);
-    }
-
-    // -------------------------------------------------------------
-    // BOTÓN ALEATORIO
-    // -------------------------------------------------------------
-    btnRandomGame.addEventListener('click', () => {
-      const allCards = Array.from(gamesGrid.getElementsByClassName('game-card'));
-      const visibleCards = allCards.filter(card => card.style.display !== 'none');
-      const targetPool = visibleCards.length > 0 ? visibleCards : allCards;
-
-      if (targetPool.length === 0) return;
-
-      const randomCard = targetPool[Math.floor(Math.random() * targetPool.length)];
-      const title = randomCard.querySelector('.game-title').textContent;
-      const launchLink = randomCard.querySelector('.btn-launch').href;
-
-      randomCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      randomCard.classList.remove('highlight-pulse');
-      void randomCard.offsetWidth;
-      randomCard.classList.add('highlight-pulse');
-
-      showToast(`¡Destino: ${title}! 🎲 Abriendo juego...`);
-      setTimeout(() => { window.open(launchLink, '_blank'); }, 450);
-    });
-
-    // Control del Modal
-    btnOpenModal.addEventListener('click', () => modalBackdrop.classList.add('open'));
-    [btnCloseModal, btnCancelModal].forEach(btn => {
-      btn.addEventListener('click', () => modalBackdrop.classList.remove('open'));
-    });
-    modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
-    });
-
-    // -------------------------------------------------------------
-    // CARGAR DESDE GOOGLE SHEETS
-    // -------------------------------------------------------------
-    async function loadGamesFromSheet() {
+    // ---------------------------------------------------------------
+    // 2. RENDERIZADO Y FILTRADO DE DISCOS
+    // ---------------------------------------------------------------
+    function formatDomain(rawUrl) {
       try {
-        const res = await fetch(SCRIPT_URL);
-        const games = await res.json();
-
-        if (loadingState) loadingState.remove();
-
-        games.forEach(rawGame => {
-          const nombre = rawGame.nombre || rawGame.Nombre || "";
-          const url = rawGame.url || rawGame.Url || rawGame.URL || "";
-          const cat = rawGame.categoria || rawGame.Categoria || rawGame[""] || "Combate";
-          const esMovil = (rawGame.movil || rawGame.Movil || "").toLowerCase().trim() === "si";
-
-          if (!nombre || !url) return;
-
-          const meta = categoryThemeMap[cat] || { theme: 'dragon', icon: 'fa-gamepad' };
-          const mobileBadgeHtml = esMovil 
-            ? `<span class="badge-mobile"><i class="fa-solid fa-mobile-screen"></i> Móvil</span>` 
-            : "";
-
-          const card = document.createElement('div');
-          card.className = 'game-card';
-          card.setAttribute('data-name', nombre.toLowerCase());
-          card.setAttribute('data-category', cat);
-          card.setAttribute('data-theme', meta.theme);
-          if (esMovil) card.setAttribute('data-mobile', 'si');
-
-          card.innerHTML = `
-            <div>
-              <div class="game-header">
-                <div class="game-icon"><i class="fa-solid ${meta.icon}"></i></div>
-                <div class="badges-container">
-                  ${mobileBadgeHtml}
-                  <span class="game-category-tag">${cat}</span>
-                </div>
-              </div>
-              <div class="game-info">
-                <h2 class="game-title">${nombre}</h2>
-                <div class="game-url-bar">
-                  <i class="fa-solid fa-globe"></i>
-                  <span class="game-url-text">${url}</span>
-                </div>
-                <p class="game-desc">Acceso web optimizado para comunidad Pokémon.</p>
-              </div>
-            </div>
-            <div class="card-actions">
-              <a href="${url}" target="_blank" class="btn-launch">
-                <span>Jugar Ahora</span>
-                <i class="fa-solid fa-arrow-right-long"></i>
-              </a>
-              <button class="btn-copy" data-url="${url}" title="Copiar Enlace">
-                <i class="fa-regular fa-copy"></i>
-              </button>
-            </div>
-          `;
-
-          gamesGrid.insertBefore(card, noResults);
-        });
-
-        attachCopyEvents();
-        filterGames();
-      } catch (err) {
-        if (loadingState) {
-          loadingState.innerHTML = '<i class="fa-solid fa-circle-exclamation" style="font-size: 1.8rem; margin-bottom: 12px; color: #ef4444;"></i><p>Error al conectar con la base de datos.</p>';
-        }
+        const parsed = new URL(rawUrl);
+        return parsed.hostname.replace(/^www\./, '') + (parsed.pathname !== '/' ? parsed.pathname : '');
+      } catch {
+        return rawUrl;
       }
     }
 
-    formAddGame.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    function renderCatalog() {
+      const query = searchInput.value.toLowerCase().trim();
+      clearSearch.classList.toggle('visible', query.length > 0);
 
-      const nombre = document.getElementById('gameName').value.trim();
-      const url = document.getElementById('gameUrl').value.trim();
-      const categoria = document.getElementById('gameCategory').value;
+      const filtered = allGames.filter(game => {
+        const matchesText = game.nombre.toLowerCase().includes(query) ||
+                            game.categoria.toLowerCase().includes(query);
+        const matchesFilter =
+          currentFilter === 'all' ? true :
+          currentFilter === 'mobile' ? game.movil :
+          game.categoria === currentFilter;
+
+        return matchesText && matchesFilter;
+      });
+
+      if (filtered.length === 0) {
+        catalogGrid.innerHTML = `
+          <div class="state-box">
+            <h3>Sin coincidencias</h3>
+            <p>No hay discos que coincidan con "${searchInput.value || currentFilter}".</p>
+            <button class="btn-action" id="btnResetFilters">Restablecer filtros</button>
+          </div>
+        `;
+        document.getElementById('btnResetFilters')?.addEventListener('click', () => {
+          searchInput.value = '';
+          currentFilter = 'all';
+          document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.filter === 'all'));
+          renderCatalog();
+        });
+        return;
+      }
+
+      catalogGrid.innerHTML = filtered.map(game => {
+        const meta = genreConfig[game.categoria] || { theme: 'dragon', icon: 'fa-gamepad' };
+        const discId = `DISC ${String(game.index).padStart(3, '0')}`;
+        const mobileBadge = game.movil
+          ? `<span class="mobile-tag" title="Jugable cómodamente en celular"><i class="fa-solid fa-mobile-screen"></i> Móvil</span>`
+          : '';
+
+        return `
+          <article class="disc-unit" data-theme="${meta.theme}" data-url="${game.url}" data-title="${game.nombre}">
+            <div class="disc-top">
+              <span class="disc-track">${discId}</span>
+              <div class="disc-badges">
+                ${mobileBadge}
+                <span class="genre-tag">${game.categoria}</span>
+              </div>
+            </div>
+
+            <div class="disc-center">
+              <div class="spindle-hub" aria-hidden="true">
+                <i class="fa-solid ${meta.icon}"></i>
+              </div>
+              <h2 class="game-name">${game.nombre}</h2>
+              <div class="game-domain">${formatDomain(game.url)}</div>
+            </div>
+
+            <div class="disc-actions">
+              <a href="${game.url}" target="_blank" rel="noopener noreferrer" class="btn-play">
+                <span>Jugar</span>
+                <i class="fa-solid fa-play" style="font-size: 0.7rem;"></i>
+              </a>
+              <button class="btn-copy-link" data-copy="${game.url}" title="Copiar enlace" aria-label="Copiar enlace de ${game.nombre}">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.btn-copy-link').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const url = btn.getAttribute('data-copy');
+          navigator.clipboard?.writeText(url);
+          showToast('Enlace copiado');
+        });
+      });
+    }
+
+    searchInput.addEventListener('input', renderCatalog);
+
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      renderCatalog();
+    });
+
+    filterStrip.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentFilter = chip.dataset.filter;
+      renderCatalog();
+    });
+
+    // ---------------------------------------------------------------
+    // 3. SELECCIÓN ALEATORIA CON RULETA DE DISCOS
+    // ---------------------------------------------------------------
+    btnRandom.addEventListener('click', () => {
+      const discs = Array.from(document.querySelectorAll('.disc-unit'));
+      if (discs.length === 0 || isSpinning) return;
+
+      isSpinning = true;
+      let steps = Math.min(8, discs.length * 2);
+      let currentStep = 0;
+
+      const interval = setInterval(() => {
+        discs.forEach(d => d.classList.remove('roulette-step', 'roulette-winner'));
+        const pick = discs[Math.floor(Math.random() * discs.length)];
+        pick.classList.add('roulette-step');
+        currentStep++;
+
+        if (currentStep >= steps) {
+          clearInterval(interval);
+          discs.forEach(d => d.classList.remove('roulette-step'));
+          pick.classList.add('roulette-winner');
+          pick.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+          const title = pick.dataset.title;
+          const url = pick.dataset.url;
+          showToast(`Elegido: ${title}`);
+
+          setTimeout(() => {
+            window.open(url, '_blank', 'noopener,noreferrer');
+            isSpinning = false;
+          }, 550);
+        }
+      }, 90);
+    });
+
+    // ---------------------------------------------------------------
+    // 4. CONEXIÓN CON GOOGLE SHEETS (LECTURA Y PUBLICACIÓN)
+    // ---------------------------------------------------------------
+    async function fetchGames() {
+      try {
+        const response = await fetch(SCRIPT_URL);
+        const rows = await response.json();
+
+        allGames = rows
+          .map((row, idx) => ({
+            index: idx + 1,
+            nombre: String(row.nombre || row.Nombre || '').trim(),
+            url: String(row.url || row.Url || row.URL || '').trim(),
+            categoria: String(row.categoria || row.Categoria || row[''] || 'Combate').trim(),
+            movil: String(row.movil || row.Movil || '').toLowerCase().trim() === 'si'
+          }))
+          .filter(g => g.nombre && g.url);
+
+        renderCatalog();
+      } catch (err) {
+        catalogGrid.innerHTML = `
+          <div class="state-box">
+            <h3>No se pudo cargar el catálogo</h3>
+            <p>Comprueba tu conexión a internet e intenta recargar la página.</p>
+            <button class="btn-action" onclick="location.reload()">Reintentar</button>
+          </div>
+        `;
+      }
+    }
+
+    // Modal
+    const closeModal = () => modalOverlay.classList.remove('open');
+    btnOpenModal.addEventListener('click', () => modalOverlay.classList.add('open'));
+    btnCloseModal.addEventListener('click', closeModal);
+    btnCancelModal.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    addGameForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('inputName').value.trim();
+      const url = document.getElementById('inputUrl').value.trim();
+      const categoria = document.getElementById('inputCategory').value;
 
       btnSubmitGame.disabled = true;
-      btnSubmitGame.textContent = 'Guardando...';
+      btnSubmitGame.textContent = 'Publicando...';
 
       try {
         const res = await fetch(SCRIPT_URL, {
@@ -1052,29 +1261,33 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ nombre, url, categoria })
         });
+        const result = await res.json();
 
-        const data = await res.json();
-
-        if (data.status === 'success') {
-          showToast('¡Juego registrado en la hoja!');
-          formAddGame.reset();
-          modalBackdrop.classList.remove('open');
-          
-          Array.from(gamesGrid.getElementsByClassName('game-card')).forEach(c => c.remove());
-          await loadGamesFromSheet();
+        if (result.status === 'success') {
+          addGameForm.reset();
+          closeModal();
+          showToast('Publicado');
+          await fetchGames();
         } else {
-          alert('Error: ' + data.message);
+          showToast(result.message || 'No se pudo publicar');
         }
-      } catch (err) {
-        alert('Hubo un problema al conectar con el servidor.');
+      } catch {
+        showToast('Error de red al publicar');
       } finally {
         btnSubmitGame.disabled = false;
         btnSubmitGame.textContent = 'Publicar';
       }
     });
 
-    loadGamesFromSheet();
-  </script>
+    let toastTimer;
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toastBanner.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastBanner.classList.remove('visible'), 2400);
+    }
 
+    fetchGames();
+  </script>
 </body>
 </html>
