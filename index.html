@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     /* =================================================================
@@ -17,25 +17,25 @@
        ================================================================= */
     :root {
       color-scheme: dark;
-      --font-display: 'Space Grotesk', sans-serif;
+      --font-display: 'Bricolage Grotesque', sans-serif;
       --font-body: 'DM Sans', sans-serif;
 
-      /* Modo Oscuro: Cielo nocturno profundo y tintes calibrados */
+      /* Modo Oscuro: Cielo nocturno profundo y contraste WCAG AA calibrado */
       --bg-canvas: #080B12;
-      --bg-panel: rgba(13, 18, 30, 0.84);
+      --bg-panel: rgba(13, 18, 30, 0.86);
       --bg-disc: #101624;
       --bg-disc-core: #0B101B;
       --bg-disc-hover: #161F33;
       --bg-control: #0E1422;
-      --bg-control-elevated: #141C2E;
+      --bg-control-elevated: #162035;
 
-      --border-hairline: rgba(226, 232, 240, 0.11);
-      --border-strong: rgba(226, 232, 240, 0.28);
+      --border-hairline: rgba(226, 232, 240, 0.13);
+      --border-strong: rgba(226, 232, 240, 0.3);
       --groove-line: rgba(226, 232, 240, 0.08);
 
       --ink-primary: #F1F5F9;
-      --ink-secondary: #94A3B8;
-      --ink-muted: #64748B;
+      --ink-secondary: #B8C5D6;
+      --ink-muted: #8B9BB2;
 
       --cta-bg: #F1F5F9;
       --cta-ink: #080B12;
@@ -48,9 +48,9 @@
       --type-electric: #92400E;
       --type-dragon: #3730A3;
 
-      --mobile-pill-bg: rgba(6, 95, 70, 0.45);
-      --mobile-pill-border: rgba(52, 211, 153, 0.4);
-      --mobile-pill-ink: #6EE7B7;
+      --mobile-pill-bg: rgba(6, 95, 70, 0.5);
+      --mobile-pill-border: rgba(52, 211, 153, 0.45);
+      --mobile-pill-ink: #A7F3D0;
 
       --disc-shadow: 0 20px 38px -14px rgba(0, 0, 0, 0.88);
       --disc-iridescence: conic-gradient(
@@ -71,20 +71,20 @@
 
       /* Modo Claro: Fondo cian con manchas de acuarela pastel en movimiento */
       --bg-canvas: #E0F2FE;
-      --bg-panel: rgba(255, 255, 255, 0.74);
-      --bg-disc: rgba(255, 255, 255, 0.9);
+      --bg-panel: rgba(255, 255, 255, 0.78);
+      --bg-disc: rgba(255, 255, 255, 0.92);
       --bg-disc-core: #F1F5F9;
       --bg-disc-hover: #FFFFFF;
       --bg-control: #FFFFFF;
       --bg-control-elevated: #F8FAFC;
 
-      --border-hairline: rgba(15, 23, 42, 0.11);
-      --border-strong: rgba(15, 23, 42, 0.26);
+      --border-hairline: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 23, 42, 0.28);
       --groove-line: rgba(15, 23, 42, 0.08);
 
       --ink-primary: #0F172A;
-      --ink-secondary: #475569;
-      --ink-muted: #64748B;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
 
       --cta-bg: #0F172A;
       --cta-ink: #F8FAFC;
@@ -97,8 +97,8 @@
       --type-electric: #FDE047;  /* Amarillo pastel */
       --type-dragon: #C4B5FD;    /* Lavanda pastel */
 
-      --mobile-pill-bg: rgba(134, 239, 172, 0.55);
-      --mobile-pill-border: rgba(22, 163, 74, 0.35);
+      --mobile-pill-bg: rgba(134, 239, 172, 0.58);
+      --mobile-pill-border: rgba(22, 163, 74, 0.38);
       --mobile-pill-ink: #14532D;
 
       --disc-shadow: 0 18px 34px -12px rgba(14, 116, 144, 0.18);
@@ -126,6 +126,8 @@
 
     html {
       scroll-behavior: smooth;
+      scrollbar-color: var(--border-strong) transparent;
+      scrollbar-width: thin;
     }
 
     @media (pointer: fine) {
@@ -134,10 +136,16 @@
       }
     }
 
+    ::selection {
+      background: var(--focus-ring);
+      color: #080B12;
+    }
+
     body {
       font-family: var(--font-body);
       background-color: var(--bg-canvas);
       color: var(--ink-primary);
+      caret-color: var(--focus-ring);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -145,6 +153,10 @@
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
       transition: background-color 0.4s ease, color 0.35s ease;
+    }
+
+    body.modal-open {
+      overflow: hidden;
     }
 
     button, a, input, select {
@@ -209,14 +221,7 @@
     .starfield {
       position: absolute;
       inset: -40px;
-      background-image:
-        radial-gradient(1px 1px at 45px 60px, #FFFFFF 90%, transparent),
-        radial-gradient(1.5px 1.5px at 160px 210px, #E2E8F0 90%, transparent),
-        radial-gradient(1px 1px at 290px 95px, #94A3B8 90%, transparent),
-        radial-gradient(2px 2px at 430px 340px, #F8FAFC 90%, transparent),
-        radial-gradient(1px 1px at 520px 140px, #CBD5E1 90%, transparent),
-        radial-gradient(1.5px 1.5px at 80px 410px, #FFFFFF 90%, transparent),
-        radial-gradient(1px 1px at 350px 480px, #94A3B8 90%, transparent);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'%3E%3Ccircle cx='45' cy='60' r='1' fill='%23FFFFFF'/%3E%3Ccircle cx='160' cy='210' r='1.5' fill='%23E2E8F0'/%3E%3Ccircle cx='290' cy='95' r='1' fill='%23CBD5E1'/%3E%3Ccircle cx='430' cy='340' r='1.8' fill='%23F8FAFC'/%3E%3Ccircle cx='520' cy='140' r='1' fill='%23CBD5E1'/%3E%3Ccircle cx='80' cy='410' r='1.4' fill='%23FFFFFF'/%3E%3Ccircle cx='350' cy='480' r='1' fill='%23E2E8F0'/%3E%3Ccircle cx='215' cy='35' r='1.2' fill='%23F8FAFC'/%3E%3Ccircle cx='485' cy='465' r='1.2' fill='%23CBD5E1'/%3E%3C/svg%3E");
       background-size: 560px 560px;
       animation: starTwinkle 7s ease-in-out infinite alternate;
     }
@@ -504,7 +509,7 @@
     .search-field input {
       width: 100%;
       height: 42px;
-      padding: 0 38px 0 40px;
+      padding: 0 44px 0 40px;
       border-radius: 11px;
       background-color: var(--bg-control);
       border: 1px solid var(--border-hairline);
@@ -522,6 +527,28 @@
       outline: 2px solid var(--focus-ring);
       outline-offset: 1px;
       border-color: var(--focus-ring);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-control-elevated);
+      color: var(--ink-muted);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.3;
+      pointer-events: none;
+    }
+
+    .search-field input:focus + .clear-search + .search-kbd,
+    .search-field.has-value .search-kbd {
+      display: none;
     }
 
     .clear-search {
@@ -569,14 +596,25 @@
       border: 1px solid var(--border-hairline);
       background: var(--bg-control);
       color: var(--ink-primary);
-      transition: border-color 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.15s ease, background-color 0.2s ease, opacity 0.15s ease;
       white-space: nowrap;
     }
 
-    .btn-action:hover {
+    .btn-action:hover:not(:disabled) {
       border-color: var(--border-strong);
       background: var(--bg-control-elevated);
       transform: translateY(-1px);
+    }
+
+    .btn-action:active:not(:disabled),
+    .theme-switch:active,
+    .chip:active {
+      transform: scale(0.97);
+    }
+
+    .btn-action:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .btn-action.primary {
@@ -585,12 +623,19 @@
       border-color: var(--cta-bg);
     }
 
-    .btn-action.primary:hover {
+    .btn-action.primary:hover:not(:disabled) {
       opacity: 0.92;
       background: var(--cta-bg);
     }
 
-    /* Cinta de filtros por género */
+    /* Cinta de filtros por género y contador */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
     .filter-strip {
       display: flex;
       align-items: center;
@@ -598,10 +643,23 @@
       overflow-x: auto;
       padding-bottom: 4px;
       scrollbar-width: none;
+      min-width: 0;
+      flex: 1;
     }
 
     .filter-strip::-webkit-scrollbar {
       display: none;
+    }
+
+    .results-count {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-bottom: 4px;
     }
 
     .chip {
@@ -619,7 +677,7 @@
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
     }
 
     .chip:hover {
@@ -676,6 +734,8 @@
       padding: 22px 26px 20px;
       text-align: center;
       overflow: hidden;
+      content-visibility: auto;
+      contain-intrinsic-size: 296px 296px;
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, background-color 0.25s ease;
     }
 
@@ -888,6 +948,17 @@
       background: var(--bg-control-elevated);
     }
 
+    .btn-copy-link:active,
+    .btn-play:active {
+      transform: scale(0.95);
+    }
+
+    .btn-copy-link.copied {
+      color: var(--mobile-pill-ink);
+      border-color: var(--mobile-pill-border);
+      background: var(--mobile-pill-bg);
+    }
+
     /* Estados vacío y carga */
     .state-box {
       grid-column: 1 / -1;
@@ -900,17 +971,18 @@
       color: var(--ink-secondary);
     }
 
-    .state-box h3 {
+    .state-box h2 {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       color: var(--ink-primary);
       margin-bottom: 6px;
       text-wrap: balance;
     }
 
     .state-box p {
-      font-size: 0.9rem;
-      margin-bottom: 16px;
+      font-size: 0.92rem;
+      max-width: 52ch;
+      margin: 0 auto 16px;
     }
 
     /* =================================================================
@@ -1016,6 +1088,22 @@
       border-color: var(--focus-ring);
     }
 
+    .form-error {
+      display: none;
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: var(--ink-primary);
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
     .modal-foot {
       display: flex;
       justify-content: flex-end;
@@ -1085,12 +1173,23 @@
       .header-inner {
         padding: 20px 16px;
       }
+      .search-kbd {
+        display: none;
+      }
       .action-group {
         width: 100%;
       }
       .action-group .btn-action {
         flex: 1;
         justify-content: center;
+      }
+      .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .results-count {
+        padding-bottom: 0;
       }
       main {
         padding: 24px 16px 48px;
@@ -1160,13 +1259,14 @@
       </div>
 
       <div class="command-row">
-        <div class="search-field">
+        <div class="search-field" id="searchField">
           <label for="searchInput" class="sr-only">Buscar juego por nombre o género</label>
           <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
           <input type="search" id="searchInput" name="q" placeholder="Buscar juego por nombre o género…" autocomplete="off" spellcheck="false">
           <button type="button" class="clear-search" id="clearSearch" aria-label="Limpiar búsqueda" title="Limpiar">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
           </button>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
         </div>
 
         <div class="action-group">
@@ -1181,19 +1281,22 @@
         </div>
       </div>
 
-      <nav class="filter-strip" id="filterStrip" aria-label="Filtrar por género">
-        <button type="button" class="chip active" data-filter="all">Todos</button>
-        <button type="button" class="chip" data-filter="mobile">
-          <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Optimizado móvil
-        </button>
-        <button type="button" class="chip" data-filter="Combate">Combate</button>
-        <button type="button" class="chip" data-filter="Defensa">Defensa</button>
-        <button type="button" class="chip" data-filter="Estrategia">Estrategia</button>
-        <button type="button" class="chip" data-filter="Puzzle">Puzzle</button>
-        <button type="button" class="chip" data-filter="Deportes">Deportes</button>
-        <button type="button" class="chip" data-filter="Supervivencia">Supervivencia</button>
-        <button type="button" class="chip" data-filter="Roguelike">Roguelike</button>
-      </nav>
+      <div class="filter-row">
+        <nav class="filter-strip" id="filterStrip" aria-label="Filtrar por género">
+          <button type="button" class="chip active" data-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" class="chip" data-filter="mobile" aria-pressed="false">
+            <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Optimizado móvil
+          </button>
+          <button type="button" class="chip" data-filter="Combate" aria-pressed="false">Combate</button>
+          <button type="button" class="chip" data-filter="Defensa" aria-pressed="false">Defensa</button>
+          <button type="button" class="chip" data-filter="Estrategia" aria-pressed="false">Estrategia</button>
+          <button type="button" class="chip" data-filter="Puzzle" aria-pressed="false">Puzzle</button>
+          <button type="button" class="chip" data-filter="Deportes" aria-pressed="false">Deportes</button>
+          <button type="button" class="chip" data-filter="Supervivencia" aria-pressed="false">Supervivencia</button>
+          <button type="button" class="chip" data-filter="Roguelike" aria-pressed="false">Roguelike</button>
+        </nav>
+        <div class="results-count" id="resultsCount" aria-live="polite"></div>
+      </div>
     </div>
   </header>
 
@@ -1202,7 +1305,7 @@
     <div class="catalog-grid" id="catalogGrid">
       <div class="state-box" id="loadingBox">
         <i class="fa-solid fa-compact-disc fa-spin" aria-hidden="true" style="font-size: 1.8rem; margin-bottom: 10px;"></i>
-        <h3>Cargando colección de discos</h3>
+        <h2>Cargando colección de discos</h2>
         <p>Obteniendo lista actualizada desde la base de datos…</p>
       </div>
     </div>
@@ -1242,6 +1345,7 @@
             <option value="Roguelike">Roguelike</option>
           </select>
         </div>
+        <div class="form-error" id="formError" role="alert"></div>
         <div class="modal-foot">
           <button type="button" class="btn-action" id="btnCancelModal">Cancelar</button>
           <button type="submit" class="btn-action primary" id="btnSubmitGame">Publicar</button>
@@ -1263,9 +1367,11 @@
     const htmlEl = document.documentElement;
     const metaThemeColor = document.getElementById('metaThemeColor');
     const themeSwitch = document.getElementById('themeSwitch');
+    const searchField = document.getElementById('searchField');
     const searchInput = document.getElementById('searchInput');
     const clearSearch = document.getElementById('clearSearch');
     const filterStrip = document.getElementById('filterStrip');
+    const resultsCount = document.getElementById('resultsCount');
     const catalogGrid = document.getElementById('catalogGrid');
     const btnRandom = document.getElementById('btnRandom');
     const modalOverlay = document.getElementById('modalOverlay');
@@ -1274,6 +1380,7 @@
     const btnCloseModal = document.getElementById('btnCloseModal');
     const btnCancelModal = document.getElementById('btnCancelModal');
     const addGameForm = document.getElementById('addGameForm');
+    const formError = document.getElementById('formError');
     const btnSubmitGame = document.getElementById('btnSubmitGame');
     const toastBanner = document.getElementById('toastBanner');
     const toastText = document.getElementById('toastText');
@@ -1300,6 +1407,10 @@
       htmlEl.setAttribute('data-theme', mode);
       localStorage.setItem('poke_web_theme', mode);
       metaThemeColor.setAttribute('content', mode === 'dark' ? '#080B12' : '#E0F2FE');
+      themeSwitch.setAttribute(
+        'aria-label',
+        mode === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+      );
       themeSwitch.innerHTML = mode === 'dark'
         ? '<i class="fa-solid fa-moon" aria-hidden="true"></i>'
         : '<i class="fa-solid fa-sun" aria-hidden="true" style="color: #B45309;"></i>';
@@ -1322,7 +1433,9 @@
       searchInput.value = q;
       currentFilter = filter;
       document.querySelectorAll('.chip').forEach(c => {
-        c.classList.toggle('active', c.dataset.filter === currentFilter);
+        const isActive = c.dataset.filter === currentFilter;
+        c.classList.toggle('active', isActive);
+        c.setAttribute('aria-pressed', String(isActive));
       });
     }
 
@@ -1384,6 +1497,7 @@
     function renderCatalog() {
       const query = searchInput.value.toLowerCase().trim();
       clearSearch.classList.toggle('visible', query.length > 0);
+      searchField.classList.toggle('has-value', query.length > 0);
       syncStateToURL();
 
       const filtered = allGames.filter(game => {
@@ -1397,11 +1511,20 @@
         return matchesText && matchesFilter;
       });
 
+      if (allGames.length > 0) {
+        const unit = filtered.length === 1 ? 'disco' : 'discos';
+        resultsCount.textContent = filtered.length === allGames.length
+          ? `${allGames.length} ${unit}`
+          : `${filtered.length} de ${allGames.length} discos`;
+      } else {
+        resultsCount.textContent = '';
+      }
+
       if (filtered.length === 0) {
         const safeTerm = escapeHTML(searchInput.value || currentFilter);
         catalogGrid.innerHTML = `
           <div class="state-box">
-            <h3>Sin coincidencias</h3>
+            <h2>Sin coincidencias</h2>
             <p>${allGames.length === 0
               ? 'La hoja de cálculo aún no tiene juegos registrados.'
               : `No hay discos que coincidan con “${safeTerm}”.`}</p>
@@ -1411,7 +1534,11 @@
         document.getElementById('btnResetFilters')?.addEventListener('click', () => {
           searchInput.value = '';
           currentFilter = 'all';
-          document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.filter === 'all'));
+          document.querySelectorAll('.chip').forEach(c => {
+            const isAll = c.dataset.filter === 'all';
+            c.classList.toggle('active', isAll);
+            c.setAttribute('aria-pressed', String(isAll));
+          });
           renderCatalog();
         });
         return;
@@ -1466,7 +1593,6 @@
           try {
             if (navigator.clipboard && window.isSecureContext) {
               await navigator.clipboard.writeText(url);
-              showToast('Enlace copiado');
             } else {
               throw new Error('Clipboard API unavailable');
             }
@@ -1477,8 +1603,16 @@
             temp.select();
             document.execCommand('copy');
             document.body.removeChild(temp);
-            showToast('Enlace copiado');
           }
+
+          showToast('Enlace copiado');
+          btn.classList.add('copied');
+          btn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i>';
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i>';
+          }, 1600);
         });
       });
     }
@@ -1494,8 +1628,12 @@
     filterStrip.addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
       if (!chip) return;
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.chip').forEach(c => {
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+      });
       chip.classList.add('active');
+      chip.setAttribute('aria-pressed', 'true');
       currentFilter = chip.dataset.filter;
       renderCatalog();
     });
@@ -1578,27 +1716,51 @@
         renderCatalog();
       } catch (err) {
         console.error('Error al cargar juegos:', err);
+        resultsCount.textContent = '';
         catalogGrid.innerHTML = `
           <div class="state-box">
-            <h3>No se pudo cargar el catálogo</h3>
+            <h2>No se pudo cargar el catálogo</h2>
             <p>Verifica que el Apps Script esté implementado como aplicación web con acceso para “Cualquier persona” (${escapeHTML(err.message)}).</p>
-            <button type="button" class="btn-action" onclick="location.reload()">Reintentar</button>
+            <button type="button" class="btn-action" id="btnRetry">Reintentar</button>
           </div>
         `;
+        document.getElementById('btnRetry')?.addEventListener('click', () => {
+          catalogGrid.innerHTML = `
+            <div class="state-box" id="loadingBox">
+              <i class="fa-solid fa-compact-disc fa-spin" aria-hidden="true" style="font-size: 1.8rem; margin-bottom: 10px;"></i>
+              <h2>Cargando colección de discos</h2>
+              <p>Obteniendo lista actualizada desde la base de datos…</p>
+            </div>
+          `;
+          fetchGames();
+        });
       }
     }
 
     // ---------------------------------------------------------------
     // 6. MODAL ACCESIBLE (TECLA ESCAPE + FOCUS TRAP)
     // ---------------------------------------------------------------
+    function clearFormError() {
+      formError.textContent = '';
+      formError.classList.remove('visible');
+    }
+
+    function showFormError(msg) {
+      formError.textContent = msg;
+      formError.classList.add('visible');
+    }
+
     function openModal() {
       lastFocusedElement = document.activeElement;
+      clearFormError();
+      document.body.classList.add('modal-open');
       modalOverlay.classList.add('open');
       document.getElementById('inputName').focus();
     }
 
     function closeModal() {
       modalOverlay.classList.remove('open');
+      document.body.classList.remove('modal-open');
       if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
         lastFocusedElement.focus();
       }
@@ -1613,6 +1775,15 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !modalOverlay.classList.contains('open')) {
+        const tag = document.activeElement?.tagName;
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+          e.preventDefault();
+          searchInput.focus();
+          return;
+        }
+      }
+
       if (!modalOverlay.classList.contains('open')) return;
 
       if (e.key === 'Escape') {
@@ -1641,6 +1812,7 @@
 
     addGameForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearFormError();
       const nombre = document.getElementById('inputName').value.trim();
       const url = normalizeUrl(document.getElementById('inputUrl').value);
       const categoria = document.getElementById('inputCategory').value;
@@ -1663,10 +1835,10 @@
           showToast('Publicado');
           await fetchGames();
         } else {
-          showToast(result.message || 'No se pudo publicar');
+          showFormError(result.message || 'No se pudo publicar el juego. Intenta de nuevo.');
         }
       } catch {
-        showToast('Error de red al publicar');
+        showFormError('Error de red al publicar. Verifica tu conexión e intenta de nuevo.');
       } finally {
         btnSubmitGame.disabled = false;
         btnSubmitGame.textContent = 'Publicar';
